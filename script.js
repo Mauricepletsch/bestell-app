@@ -60,7 +60,7 @@ function addToBasket(dishIndex) {
 }
 
 
-// Zeigt warenkorb
+// Zeigt warenkorb und rechnet und rendert price in basket
 
 function renderBasket() {
     let basketRef = document.getElementById('basket');
@@ -69,6 +69,9 @@ function renderBasket() {
     for (let basketIndex = 0; basketIndex < basket.length; basketIndex++) {
         basketRef.innerHTML += getBasketTemplate(basketIndex);
     }
+
+    let fullPrice = getFullPrice();
+    basketRef.innerHTML += getPriceTemplate(fullPrice);
 }
 
 
@@ -105,3 +108,18 @@ function minusAmount(basketIndex) {
         deleteFromBasket(basketIndex);
     }
 }
+
+
+// rechne alles zusammen
+
+
+function getFullPrice() {
+    let fullPrice = 0;
+
+    for (let i = 0; i < basket.length; i++) {
+        fullPrice += basket[i].price * basket[i].amount;
+    }
+
+    return fullPrice;
+}
+

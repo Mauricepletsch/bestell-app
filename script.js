@@ -5,6 +5,7 @@ let deliveryPrice = 4.90;
 
 function init() {
     renderDishes();
+    renderBasket();
 }
 
 // rendert die Gerichte in ihre Kategorie 
@@ -63,6 +64,7 @@ function addToBasket(dishIndex) {
 
 // Zeigt warenkorb und rechnet und rendert price in basket
 // inkl. versandkosten und addiert sie auf bestellkosten
+// nimmt lieferkosten raus wenn nichts m warenkorb
 
 function renderBasket() {
     let basketRef = document.getElementById('basket');
@@ -72,11 +74,14 @@ function renderBasket() {
         basketRef.innerHTML += getBasketTemplate(basketIndex);
     }
 
-    let fullPrice = getFullPrice();
-    let endPrice = fullPrice + deliveryPrice;
-    basketRef.innerHTML += getPriceTemplate(fullPrice, endPrice);
+    if (basket.length === 0) {
+        basketRef.innerHTML = getEmptyBasketTemplate();
+    } else {
+        let fullPrice = getFullPrice();
+        let endPrice = fullPrice + deliveryPrice;
+        basketRef.innerHTML += getPriceTemplate(fullPrice, endPrice);
+    }
 }
-
 
 // erhöhung menge + 1
 
@@ -126,3 +131,12 @@ function getFullPrice() {
     return fullPrice;
 }
 
+
+// leert warenkorb und zeigt die bestätigung
+
+function orderBasket() {
+    let basketRef = document.getElementById('basket');
+
+    basket = [];
+    basketRef.innerHTML = getOrderTemplate();
+}

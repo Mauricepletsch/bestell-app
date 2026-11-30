@@ -32,6 +32,23 @@ function getPriceTemplate(fullPrice, endPrice) {
                 <p>Zwischensumme: ${fullPrice.toFixed(2)} €</p>
                 <p>Lieferkosten: ${deliveryPrice.toFixed(2)} €</p>
                 <p>Gesamt: ${endPrice.toFixed(2)} €</p>
+                                <button onclick="orderBasket()">Bestellen</button>
             </div>`;
 
+}
+
+
+
+// HTML für leeren warenkorb
+
+function getEmptyBasketTemplate() {
+    return `<p>Dein Warenkorb ist leer.</p>`;
+}
+
+
+
+// HTML für bestätigung
+
+function getOrderTemplate() {
+    return `<p>Danke! Deine Testbestellung ist eingegangen.</p>`;
 }

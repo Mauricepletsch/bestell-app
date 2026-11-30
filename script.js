@@ -70,3 +70,38 @@ function renderBasket() {
         basketRef.innerHTML += getBasketTemplate(basketIndex);
     }
 }
+
+
+// erhöhung menge + 1
+
+function plusAmount(basketIndex) {
+    basket[basketIndex].amount++;
+    renderBasket();
+}
+
+// gericht aus basket löschen
+
+function deleteFromBasket(basketIndex) {
+    let newBasket = [];
+
+    for (let i = 0; i < basket.length; i++) {
+        if (i !== basketIndex) {
+            newBasket.push(basket[i]);
+        }
+    }
+
+    basket = newBasket;
+    renderBasket();
+}
+
+
+// verringert menge um 1, bei 1 wird gelöscht
+
+function minusAmount(basketIndex) {
+    if (basket[basketIndex].amount > 1) {
+        basket[basketIndex].amount--;
+        renderBasket();
+    } else {
+        deleteFromBasket(basketIndex);
+    }
+}

@@ -17,5 +17,8 @@ function getBasketTemplate(basketIndex) {
     return `<div class="basket_item">
                 <p>${basket[basketIndex].amount} x ${basket[basketIndex].name}</p>
                 <p>${basket[basketIndex].price.toFixed(2)} €</p>
+                <button onclick="minusAmount(${basketIndex})">-</button>
+                <button onclick="plusAmount(${basketIndex})">+</button>
+                <button onclick="deleteFromBasket(${basketIndex})">x</button>
             </div>`;
 }

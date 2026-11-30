@@ -92,3 +92,13 @@ header {
 .dish button:hover {
     background-color: #d96410;
 }
+
+
+.content {
+    display: flex;
+    align-items: flex-start;
+}
+
+.menu {
+    flex: 1;
+}

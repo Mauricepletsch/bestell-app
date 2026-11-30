@@ -1,4 +1,5 @@
 let basket = [];
+let deliveryPrice = 4.90;
 
 // startet das Laden
 
@@ -61,6 +62,7 @@ function addToBasket(dishIndex) {
 
 
 // Zeigt warenkorb und rechnet und rendert price in basket
+// inkl. versandkosten und addiert sie auf bestellkosten
 
 function renderBasket() {
     let basketRef = document.getElementById('basket');
@@ -71,7 +73,8 @@ function renderBasket() {
     }
 
     let fullPrice = getFullPrice();
-    basketRef.innerHTML += getPriceTemplate(fullPrice);
+    let endPrice = fullPrice + deliveryPrice;
+    basketRef.innerHTML += getPriceTemplate(fullPrice, endPrice);
 }
 
 

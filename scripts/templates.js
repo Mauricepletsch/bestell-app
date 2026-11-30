@@ -27,8 +27,11 @@ function getBasketTemplate(basketIndex) {
 
 // HTML für gesamtpreis
 
-function getPriceTemplate(fullPrice) {
+function getPriceTemplate(fullPrice, endPrice) {
     return `<div class="basket_price">
                 <p>Zwischensumme: ${fullPrice.toFixed(2)} €</p>
+                <p>Lieferkosten: ${deliveryPrice.toFixed(2)} €</p>
+                <p>Gesamt: ${endPrice.toFixed(2)} €</p>
             </div>`;
+
 }

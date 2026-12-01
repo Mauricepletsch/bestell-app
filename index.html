@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bestell App</title>
+    <link rel="icon" href="assets/icons/favicon.png">
     <link rel="stylesheet" href="styles/standard.css">
     <link rel="stylesheet" href="styles/fonts.css">
     <link rel="stylesheet" href="styles/assets.css">
@@ -17,7 +18,10 @@
 
 <body onload="init()">
 
-    <header></header>
+        <header>
+        <img class="header_logo" src="assets/img/logo_header.png" alt="Bestell App Logo">
+        <img class="header_menu" src="assets/icons/burger_menu.png" alt="Menü">
+    </header>
 
     <section class="hero">
         <img src="assets/img/hero.webp" alt="Burger, Pizza und Pommes auf einem Holztisch">
@@ -25,6 +29,9 @@
             <img src="assets/img/logo.png" alt="BurgerHouse Logo">
         </div>
         <h1>BurgerHouse</h1>
+        <p>The best of Burgers, Pizza, and Greens, all in one great place.</p>
+        <img class="rating" src="assets/img/rating.png" alt="Bewertung 4,1 von 5 Sternen, 317 Bewertungen">
+        <p>Lieferkosten: 4.90 €</p>
     </section>
 
     <main>
@@ -44,7 +51,13 @@
         </div>
     </main>
 
-    <footer></footer>
+
+    <button class="basket_button" onclick="toggleBasket()">Warenkorb</button>
+
+        <footer>
+        <p>© 2026 BurgerHouse</p>
+        <a href="#">Impressum</a>
+    </footer>
 </body>
 
 </html>

@@ -14,11 +14,6 @@ function renderDishes() {
     let burgerRef = document.getElementById('burger');
     let pizzaRef = document.getElementById('pizza');
     let saladRef = document.getElementById('salad');
-
-    burgerRef.innerHTML = "";
-    pizzaRef.innerHTML = "";
-    saladRef.innerHTML = "";
-
     for (let dishIndex = 0; dishIndex < myDishes.length; dishIndex++) {
         if (myDishes[dishIndex].category === "Burger") {
             burgerRef.innerHTML += getDishTemplate(dishIndex);
@@ -30,7 +25,7 @@ function renderDishes() {
     }
 }
 
-// wo steht das gericht, wenn nichrt vorhanden -1 
+// steht das gericht im Bakstet,  wenn nicht vorhanden -1 
 
 function getBasketIndex(name) {
     for (let i = 0; i < basket.length; i++) {
@@ -41,13 +36,11 @@ function getBasketIndex(name) {
     return -1;
 }
 
-
 // legt Gericht in Warenkorb o/u erhöht die menge
 
 function addToBasket(dishIndex) {
     let dish = myDishes[dishIndex];
     let index = getBasketIndex(dish.name);
-
     if (index === -1) {
         basket.push({
             "name": dish.name,
@@ -57,10 +50,8 @@ function addToBasket(dishIndex) {
     } else {
         basket[index].amount++;
     }
-
     renderBasket();
 }
-
 
 // Zeigt warenkorb und rechnet und rendert price in basket
 // inkl. versandkosten und addiert sie auf bestellkosten
@@ -68,14 +59,12 @@ function addToBasket(dishIndex) {
 
 function renderBasket() {
     let basketRef = document.getElementById('basket');
-    basketRef.innerHTML = "";
-
+        basketRef.innerHTML = "<h2>Your Basket</h2>";
     for (let basketIndex = 0; basketIndex < basket.length; basketIndex++) {
         basketRef.innerHTML += getBasketTemplate(basketIndex);
     }
-
     if (basket.length === 0) {
-        basketRef.innerHTML = getEmptyBasketTemplate();
+        basketRef.innerHTML += getEmptyBasketTemplate();
     } else {
         let fullPrice = getFullPrice();
         let endPrice = fullPrice + deliveryPrice;
@@ -105,7 +94,6 @@ function deleteFromBasket(basketIndex) {
     renderBasket();
 }
 
-
 // verringert menge um 1, bei 1 wird gelöscht
 
 function minusAmount(basketIndex) {
@@ -116,7 +104,6 @@ function minusAmount(basketIndex) {
         deleteFromBasket(basketIndex);
     }
 }
-
 
 // rechne alles zusammen
 
@@ -131,7 +118,6 @@ function getFullPrice() {
     return fullPrice;
 }
 
-
 // leert warenkorb und zeigt die bestätigung
 
 function orderBasket() {
@@ -139,4 +125,11 @@ function orderBasket() {
 
     basket = [];
     basketRef.innerHTML = getOrderTemplate();
+}
+
+
+// öffnet und schließt den warenkorb am handy
+
+function toggleBasket() {
+    document.getElementById('basket').classList.toggle('open');
 }

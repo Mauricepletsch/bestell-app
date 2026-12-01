@@ -2,8 +2,18 @@ header {
     height: 108px;
     display: flex;
     align-items: center;
+    justify-content: space-between;
     padding: 0 48px;
     background-color: #f47c20;
+}
+
+
+.header_logo {
+    height: 48px;
+}
+
+.header_menu {
+    height: 32px;
 }
 
 .hero img {
@@ -51,7 +61,7 @@ header {
 
 .dish {
     position: relative;
-    padding: 16px 72px 16px 16px;
+    padding: 16px 16px 56px 16px;
     background-color: #fff4ea;
     border-radius: 12px;
 }
@@ -76,21 +86,21 @@ header {
 }
 
 .dish button {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    width: 40px;
-    height: 40px;
+    padding: 8px 16px;
     border: none;
-    border-radius: 8px;
-    background-color: #f47c20;
-    color: white;
-    font-size: 24px;
+    border-radius: 20px;
+    background-color: white;
+    color: #363534;
+    font-size: 16px;
+    font-weight: bold;
     cursor: pointer;
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
 }
 
 .dish button:hover {
-    background-color: #d96410;
+    color: #ee6a04;
 }
 
 
@@ -101,4 +111,46 @@ header {
 
 .menu {
     flex: 1;
+}
+
+
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    background-color: #ed7b08;
+    color: white;
+}
+
+footer p {
+    margin: 0;
+}
+
+footer a {
+    color: white;
+}
+
+.hero .rating {
+    width: 104px;
+    margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+    header {
+        padding: 0 16px;
+    }
+
+    .dishes {
+        padding: 16px;
+    }
+
+    .category {
+        padding: 12px 16px;
+    }
+
+    footer {
+        padding: 24px 16px 80px 16px;
+    }
 }

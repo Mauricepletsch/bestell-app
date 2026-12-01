@@ -104,13 +104,12 @@ header {
 }
 
 
-.content {
-    display: flex;
-    align-items: flex-start;
-}
-
-.menu {
-    flex: 1;
+.basket_rail {
+    position: absolute;
+    top: 0;
+    right: 48px;
+    width: 360px;
+    height: 100%;
 }
 
 
@@ -137,6 +136,32 @@ footer a {
     margin: 0 auto;
 }
 
+.dishes {
+    padding-right: 456px;
+}
+
+.category {
+    text-align: left;
+}
+
+@media (min-width: 1440px) {
+    header, footer, .category, .dishes {
+        padding-left: calc(50% - 672px);
+    }
+
+    header, footer {
+        padding-right: calc(50% - 672px);
+    }
+
+    .dishes {
+        padding-right: calc(50% - 264px);
+    }
+
+    .basket_rail {
+        right: calc(50% - 672px);
+    }
+}
+
 @media (max-width: 900px) {
     header {
         padding: 0 16px;
@@ -148,6 +173,7 @@ footer a {
 
     .category {
         padding: 12px 16px;
+        text-align: center;
     }
 
     footer {
